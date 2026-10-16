@@ -1,0 +1,268 @@
+<!DOCTYPE html> <!-- HTML5 문서임을 선언 -->
+<html lang="ko"> <!-- 문서 언어를 한국어로 지정 -->
+<head> <!-- 문서 설정 영역 시작 -->
+<meta charset="UTF-8"> <!-- 한글이 깨지지 않도록 UTF-8 인코딩 사용 -->
+<meta name="robots" content="noindex, nofollow"> <!-- 배포용: 구글 등 검색엔진에 나오지 않게(링크를 아는 사람만 들어오도록) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 화면 크기에 맞춰 표시 -->
+<title>ORBIT CLEANER</title> <!-- 브라우저 탭 제목 -->
+<link rel="stylesheet" href="css/base.css"> <!-- 기본 화면 스타일 -->
+<link rel="stylesheet" href="css/console.css"> <!-- 하단 조종 콘솔 스타일 -->
+<link rel="stylesheet" href="css/hud.css"> <!-- 쓰레기 데이터·타겟·경고 스타일 -->
+<link rel="stylesheet" href="css/landing.css"> <!-- 착륙 팝업·전환 화면 스타일 -->
+<link rel="stylesheet" href="css/effects.css"> <!-- 유리창 금·게임 오버 화면 스타일 -->
+<link rel="stylesheet" href="css/base_select.css"> <!-- 건설 데이터 창·기지 시설 화면 스타일 -->
+</head> <!-- 문서 설정 영역 끝 -->
+<body> <!-- 화면에 보이는 내용 시작 -->
+
+<svg id="cockpit2" viewBox="0 0 100 100" preserveAspectRatio="none"> <!-- 조종석 창틀(화면 비율에 맞게 늘어남) — 실사풍: 도장된 금속 기둥 + 모서리 빛 + 고무 실링 -->
+  <defs> <!-- 창틀 색 그라데이션 정의 -->
+    <linearGradient id="pillarL2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0c0e11" /><stop offset="0.7" stop-color="#22262c" /><stop offset="0.93" stop-color="#3a4048" /><stop offset="1" stop-color="#14171b" /></linearGradient> <!-- 왼쪽 기둥: 안쪽 모서리로 갈수록 밝아짐(빛 받는 면) -->
+    <linearGradient id="pillarR2" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#0c0e11" /><stop offset="0.7" stop-color="#22262c" /><stop offset="0.93" stop-color="#3a4048" /><stop offset="1" stop-color="#14171b" /></linearGradient> <!-- 오른쪽 기둥(좌우 반대) -->
+    <linearGradient id="pillarShade2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55" /><stop offset="0.5" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity="0.45" /></linearGradient> <!-- 위·아래 그늘 -->
+  </defs> <!-- 정의 끝 -->
+  <polygon points="0,0 2.7,0 5.2,100 0,100" fill="url(#pillarL2)" /> <!-- 왼쪽 기둥 -->
+  <polygon points="100,0 97.3,0 94.8,100 100,100" fill="url(#pillarR2)" /> <!-- 오른쪽 기둥 -->
+  <polygon points="0,0 2.7,0 5.2,100 0,100" fill="url(#pillarShade2)" /> <!-- 왼쪽 기둥 그늘 -->
+  <polygon points="100,0 97.3,0 94.8,100 100,100" fill="url(#pillarShade2)" /> <!-- 오른쪽 기둥 그늘 -->
+  <polyline points="2.7,0 5.2,100" stroke="#060708" stroke-width="0.45" fill="none" /> <!-- 왼쪽 유리 고무 실링(검은 띠) -->
+  <polyline points="97.3,0 94.8,100" stroke="#060708" stroke-width="0.45" fill="none" /> <!-- 오른쪽 유리 고무 실링 -->
+  <polyline points="2.45,0 4.95,100" stroke="#6a727c" stroke-opacity="0.5" stroke-width="0.08" fill="none" /> <!-- 왼쪽 기둥 모서리 빛 -->
+  <polyline points="97.55,0 95.05,100" stroke="#6a727c" stroke-opacity="0.5" stroke-width="0.08" fill="none" /> <!-- 오른쪽 기둥 모서리 빛 -->
+</svg> <!-- 조종석 프레임 끝 -->
+<div id="glass2"></div> <!-- 창 유리: 아주 옅은 반사·얼룩(실사 느낌) -->
+
+<svg id="cracks2" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"></svg> <!-- 유리창 금(내구도가 줄면 effects.js가 하나씩 보이게 함) -->
+
+<svg id="reticle2" viewBox="0 0 60 60"> <!-- 레퍼런스 스타일의 조준점(괄호 + 링) -->
+  <circle cx="30" cy="30" r="14" fill="none" stroke="#3ff2ff" stroke-width="1.5" opacity="0.8" /> <!-- 가운데 원형 링 -->
+  <circle cx="30" cy="30" r="2" fill="#3ff2ff" /> <!-- 정중앙 점 -->
+  <path d="M8 18 L4 18 L4 42 L8 42" fill="none" stroke="#3ff2ff" stroke-width="1.5" /> <!-- 왼쪽 괄호 모양 -->
+  <path d="M52 18 L56 18 L56 42 L52 42" fill="none" stroke="#3ff2ff" stroke-width="1.5" /> <!-- 오른쪽 괄호 모양 -->
+</svg> <!-- 조준점 끝 -->
+
+<div id="lock2"> <!-- 육각형 타겟 표시(조작부보다 먼저 두어서 조작부 뒤에 가려짐) -->
+  <svg viewBox="0 0 100 100"> <!-- 100×100 기준으로 그린 그림(상자 크기에 맞춰 늘어남) -->
+    <g class="lockOuter2"> <!-- 바깥 육각형 꼭짓점 꺾임 6개(회전) -->
+      <polyline class="lockLine2" points="38.85,10.44 50.00,4.00 61.15,10.44" /> <!-- 위 꼭짓점 -->
+      <polyline class="lockLine2" points="78.68,20.56 89.84,27.00 89.84,39.88" /> <!-- 오른쪽 위 꼭짓점 -->
+      <polyline class="lockLine2" points="89.84,60.12 89.84,73.00 78.68,79.44" /> <!-- 오른쪽 아래 꼭짓점 -->
+      <polyline class="lockLine2" points="61.15,89.56 50.00,96.00 38.85,89.56" /> <!-- 아래 꼭짓점 -->
+      <polyline class="lockLine2" points="21.32,79.44 10.16,73.00 10.16,60.12" /> <!-- 왼쪽 아래 꼭짓점 -->
+      <polyline class="lockLine2" points="10.16,39.88 10.16,27.00 21.32,20.56" /> <!-- 왼쪽 위 꼭짓점 -->
+    </g> <!-- 바깥 육각형 끝 -->
+    <polygon class="lockLine2 lockInner2" points="50.00,13.00 82.04,31.50 82.04,68.50 50.00,87.00 17.96,68.50 17.96,31.50" /> <!-- 안쪽 점선 육각형(반대로 회전) -->
+    <polygon class="lockMark2" points="0,46 5,50 0,54" /> <!-- 왼쪽 삼각 표시(안쪽을 가리킴) -->
+    <polygon class="lockMark2" points="100,46 95,50 100,54" /> <!-- 오른쪽 삼각 표시 -->
+  </svg> <!-- 그림 끝 -->
+</div> <!-- 육각형 타겟 표시 끝 -->
+
+<div id="combatWarn2"><div class="cwLine2"></div><div id="combatWarnMain2"></div><div id="combatWarnSub2"></div><div class="cwLine2"></div></div> <!-- 외계인 전투: 화면 가운데 빨간 경고 문구(위아래 빨간 선) -->
+<div id="alienHp2"><span class="ahName2">HOSTILE · ALIEN</span><div class="ahBar2"><i id="alienHpFill2"></i></div><span id="alienHpText2"></span></div> <!-- 외계인 전투: 위쪽 가로 체력 바 -->
+<div id="shieldFx2"></div> <!-- 보호막 스킬: 화면 가장자리 하늘색 빛 -->
+<div id="skillBar2"></div> <!-- 오른쪽 위 스킬 상태 -->
+<canvas id="radar2"></canvas> <!-- 쓰레기 탐지 스킬: 쓰레기 위치 표시(조작부보다 먼저 두어서 조작부 뒤로) -->
+<div id="pulse2"></div> <!-- 자동 수거 스킬: 퍼지는 원 효과 -->
+<div id="console2"> <!-- 하단 조종 콘솔(실사풍: 화면 가로 전체, 위쪽은 눈부심 가림판) -->
+  <div class="glareShield2"></div> <!-- 계기판 위 눈부심 가림판(검은 무광 덮개) -->
+  <div class="plate2"> <!-- 왼쪽 계기판: 추진 계통 -->
+    <span class="screw2 tl2"></span><span class="screw2 tr2"></span><span class="screw2 bl2"></span><span class="screw2 br2"></span> <!-- 네 귀퉁이 나사 -->
+    <div class="plateLabel2">PROPULSION</div> <!-- 판에 새긴 이름 -->
+    <div class="dialRow2"> <!-- 아날로그 계기 줄 -->
+      <div class="dialWrap2"><svg id="dialFuel2" class="dial2" viewBox="0 0 100 100"></svg><em>FUEL · KG</em></div> <!-- 연료 바늘 계기 -->
+      <div class="dialWrap2"><svg id="dialVel2" class="dial2" viewBox="0 0 100 100"></svg><em>VEL · M/S</em></div> <!-- 속도 바늘 계기 -->
+    </div> <!-- 계기 줄 끝 -->
+    <div class="switchRow2"><span class="toggle2"><b></b><em>MAIN PWR</em></span><span class="toggle2"><b></b><em>RCS</em></span><span class="toggle2 off2"><b></b><em>AUX</em></span></div> <!-- 토글 스위치(장식) -->
+  </div> <!-- 왼쪽 계기판 끝 -->
+  <div id="bezel2"> <!-- 다기능 화면(MFD) 테두리 -->
+    <div class="mfdKeys2"> <!-- 위쪽 테두리 버튼 -->
+      <span class="mfdKey2">SYS</span> <!-- 화면 테두리 버튼 SYS -->
+      <span class="mfdKey2">PROP</span> <!-- 화면 테두리 버튼 PROP -->
+      <span class="mfdKey2">CRGO</span> <!-- 화면 테두리 버튼 CRGO -->
+      <span class="mfdKey2">HULL</span> <!-- 화면 테두리 버튼 HULL -->
+      <span class="mfdKey2">NAV</span> <!-- 화면 테두리 버튼 NAV -->
+    </div> <!-- 위쪽 버튼 끝 -->
+    <div id="screen2"> <!-- 앰버 단색 모니터 -->
+      <div class="mfdHead2"><span>SYS STATUS · ORBIT CLEANER</span><span id="metText2">MET 00:00:00</span></div> <!-- 화면 제목 + 임무 경과 시간 -->
+      <div class="mfdRow2"><span>PROPELLANT</span><span class="tape2"><i id="fuelTape2"></i></span><span id="fuelText2" class="mfdVal2">500.0 KG</span></div> <!-- 연료 막대 -->
+      <div class="mfdRow2"><span>CARGO HOLD</span><span class="tape2"><i id="cargoTape2" style="width: 0%"></i></span><span id="cargoText2" class="mfdVal2">0.0 T</span></div> <!-- 적재량 막대 -->
+      <div class="mfdRow2"><span>HULL INTEG</span><span class="tape2"><i id="hullTape2"></i></span><span id="hullText2" class="mfdVal2">100.0 %</span></div> <!-- 내구도 막대 -->
+      <div class="mfdPair2"><span>VELOCITY</span><span id="speedText2">0.0 M/S</span><span>TOTAL MASS</span><span id="massText2">200.0 T</span></div> <!-- 속도 · 전체 무게 -->
+      <div class="mfdPair2"><span>BURN RATE</span><span id="burnText2">0.08 KG/S</span><span>THRUST EFF</span><span id="effText2">100 %</span></div> <!-- 연료 소모율 · 가속 효율 -->
+      <div id="mfdStatus2" class="mfdStatus2">ALL SYSTEMS NOMINAL</div> <!-- 상태 문구 -->
+    </div> <!-- 모니터 끝 -->
+    <div class="mfdKeys2"> <!-- 아래쪽 테두리 버튼 -->
+      <span class="mfdKey2">DIAG</span> <!-- 화면 테두리 버튼 DIAG -->
+      <span class="mfdKey2">PWR</span> <!-- 화면 테두리 버튼 PWR -->
+      <span class="mfdKey2">COMM</span> <!-- 화면 테두리 버튼 COMM -->
+      <span class="mfdKey2">MAP</span> <!-- 화면 테두리 버튼 MAP -->
+      <span class="mfdKey2">MENU</span> <!-- 화면 테두리 버튼 MENU -->
+    </div> <!-- 아래쪽 버튼 끝 -->
+  </div> <!-- MFD 끝 -->
+  <div class="plate2"> <!-- 오른쪽 계기판: 구조 계통 -->
+    <span class="screw2 tl2"></span><span class="screw2 tr2"></span><span class="screw2 bl2"></span><span class="screw2 br2"></span> <!-- 네 귀퉁이 나사 -->
+    <div class="plateLabel2">STRUCTURE</div> <!-- 판에 새긴 이름 -->
+    <div class="dialRow2"> <!-- 아날로그 계기 줄 -->
+      <div class="dialWrap2"><svg id="dialHull2" class="dial2" viewBox="0 0 100 100"></svg><em>HULL · %</em></div> <!-- 내구도 바늘 계기 -->
+      <div class="dialWrap2"><svg id="dialCargo2" class="dial2" viewBox="0 0 100 100"></svg><em>CARGO · T</em></div> <!-- 적재량 바늘 계기 -->
+    </div> <!-- 계기 줄 끝 -->
+    <div class="annun2"><span id="annFuel2">LOW FUEL</span><span id="annHull2">HULL</span><span id="annCargo2">CARGO</span><span id="annBoost2">BOOST</span><span id="annShield2">SHIELD</span><span id="annCombat2">HOSTILE</span></div> <!-- 경고등(상태에 따라 켜짐) -->
+  </div> <!-- 오른쪽 계기판 끝 -->
+</div> <!-- 조종 콘솔 끝 -->
+
+<div id="alert2"></div> <!-- 하단 경고 메시지(용량 초과 등) -->
+
+<div id="creditHud2"></div> <!-- 쓰레기 수거 중 왼쪽 위 보유 크레딧·궤도 남은 쓰레기 -->
+<div id="zoneMsg2"></div> <!-- (위치·크기는 hud.css) -->
+<div id="warpBars2"></div> <!-- 차원 이동 컷씬: 위아래 검은 띠(영화 느낌) -->
+<div id="warpCap2"><div id="warpCapMain2"></div><div id="warpCapSub2"></div></div> <!-- 차원 이동 컷씬 자막 -->
+<div id="warpFx2"></div> <!-- 차원 이동 컷씬: 화면 전체 검정·흰색 전환 막 -->
+<canvas id="warpShard2"></canvas> <!-- 차원 이동 컷씬: 암흑 속 푸른 입자로 흩어지는 모습 -->
+<div id="endScreen2"></div> <!-- 컷씬이 끝나면 나오는 까만 화면(5초 뒤 시작 화면으로) --> <!-- 궤도 쓰레기를 다 치웠을 때 다른 행성으로 이동 안내 -->
+<div id="scan2"> <!-- 쓰레기 성분 분석 창(조준점에 쓰레기가 잡히면 표시) -->
+  <div class="scanTitle2" data-full="COMPOSITION"></div> <!-- 분석 창 제목(타이핑으로 나타남) -->
+  <div id="scanList2"></div> <!-- 성분 목록이 들어갈 자리 -->
+  <div class="scanSub2" data-full="PROPERTIES"></div> <!-- 두 번째 구역 제목(타이핑으로 나타남) -->
+  <div id="scanInfo2"></div> <!-- 크기·무게·연식이 들어갈 자리 -->
+</div> <!-- 분석 창 끝 -->
+
+<div id="planetScan2"> <!-- 행성 정보 창(조준선이 행성에 닿으면 표시, 쓰레기 창과 좌우 대칭) -->
+  <div class="planetName2" id="planetName2" data-full=""></div> <!-- 행성 이름(타이핑) -->
+  <div class="scanTitle2" id="planetGasTitle2" data-full="ATMOSPHERE"></div> <!-- 대기(태양은 구성) 제목 -->
+  <div id="planetGasList2"></div> <!-- 대기 성분 목록 -->
+  <div class="scanSub2" data-full="PROPERTIES"></div> <!-- 기본 정보 제목 -->
+  <div id="planetPropList2"></div> <!-- 기본 정보 목록 -->
+  <div class="scanSub2" data-full="NAVIGATION"></div> <!-- 내 위치 제목 -->
+  <div class="scanRow2"><span data-full="현재 위치"></span><span id="planetLoc2" data-full=""></span></div> <!-- 내가 지금 있는 곳(실시간) -->
+  <div class="scanRow2"><span data-full="거리"></span><span id="planetDist2" data-full=""></span></div> <!-- 이 천체 표면까지 거리(실시간, AU) -->
+  <div class="scanSub2" data-full="BASE CAMP"></div> <!-- 추천 기지 제목 -->
+  <div id="planetCampList2"></div> <!-- 추천 기지 정보 -->
+</div> <!-- 행성 정보 창 끝 -->
+
+<div id="landPrompt2"> <!-- 착륙 준비 팝업(지구·태양 외 천체 조준 시) -->
+  <div id="landPromptTitle2"></div> <!-- 예: 화성 · MARS 착륙 가능 -->
+  <div class="lpKey2">[L] 착륙 준비 시작</div> <!-- 키 안내 -->
+</div> <!-- 착륙 팝업 끝 -->
+
+<div id="transit2"> <!-- 착륙·이륙 화면 전환 -->
+  <div class="trStreaks2"></div> <!-- 워프 빛줄기(landing.js가 채움) -->
+  <div class="trGrid2"></div> <!-- 아래쪽 원근 격자 바닥(홀로그램 투영판 느낌) -->
+  <div class="trCorners2"><i></i><i></i><i></i><i></i></div> <!-- 화면 네 귀퉁이 꺾쇠 -->
+  <div class="trBox2"> <!-- 가운데 정보 -->
+    <div class="trScanLbl2">SCANNING <b>///</b></div> <!-- 작은 스캔 표시(깜빡임) -->
+    <div id="transitTitle2"></div> <!-- 제목 -->
+    <div class="trCenter2"> <!-- 가운데: 행성 홀로그램 + 원형 진행 게이지 -->
+      <canvas id="trHolo2" width="360" height="360"></canvas> <!-- 목적지 행성 와이어프레임 홀로그램(landing.js가 그림) -->
+      <svg id="trRingSvg2" viewBox="0 0 200 200"> <!-- 원형 게이지 -->
+        <circle cx="100" cy="100" r="88" class="trRingBg2" /> <!-- 게이지 바탕 고리 -->
+        <circle id="trArc2" cx="100" cy="100" r="88" class="trRingArc2" transform="rotate(-90 100 100)" /> <!-- 진행 고리(위에서 시계 방향으로 참) -->
+        <g id="trTicks2"></g> <!-- 바깥 눈금(landing.js가 채움) -->
+        <circle cx="100" cy="100" r="70" class="trRingIn2" /> <!-- 안쪽 점선 고리 -->
+      </svg> <!-- 원형 게이지 끝 -->
+      <div id="trPct2">0<small>%</small></div> <!-- 가운데 아래 진행률 숫자 -->
+    </div> <!-- 가운데 끝 -->
+    <div id="transitPhase2"></div> <!-- 지금 단계 -->
+    <div class="trBar2"><i id="transitFill2"></i></div> <!-- 가로 게이지 -->
+    <div id="transitInfo2"></div> <!-- 거리·남은 시간 -->
+  </div> <!-- 가운데 정보 끝 -->
+  <div class="trLeft2 trPanel2"><div class="trPanelHead2">SEQUENCE</div><div id="trSteps2"></div></div> <!-- 왼쪽 패널: 단계 체크리스트 -->
+  <div class="trRight2 trPanel2"> <!-- 오른쪽 패널: 원격 측정 -->
+    <div class="trPanelHead2">TELEMETRY</div> <!-- 패널 제목 -->
+    <div class="trTele2"><span>ALT</span><b id="trAlt2">-</b></div> <!-- 고도(표면까지 거리) -->
+    <div class="trTele2"><span>VEL</span><b id="trVel2">-</b></div> <!-- 속도 -->
+    <div class="trTele2"><span>HULL TEMP</span><b id="trHeat2">-</b></div> <!-- 선체 온도 -->
+    <div class="trTele2"><span>SIGNAL</span><b id="trSig2">-</b></div> <!-- 통신 신호 -->
+    <canvas id="trWave2" width="260" height="70"></canvas> <!-- 신호 파형(landing.js가 그림) -->
+  </div> <!-- 오른쪽 패널 끝 -->
+</div> <!-- 전환 화면 끝 -->
+
+<div id="surfaceTag2"></div> <!-- 착륙 화면 위쪽 안내 -->
+
+<div id="sitePanel2"></div> <!-- 건설 모드 데이터 창(쓰레기 데이터처럼, 뒤에 살짝 어두운 배경) -->
+<div id="basePage2"></div> <!-- 기지 시설 화면(오른쪽 반투명 패널: 재활용·연료 보급·수리·업그레이드) -->
+
+<div id="gameOver2"> <!-- 게임 오버 화면(내구도 0) -->
+  <h1>GAME OVER</h1> <!-- 커다란 빨간 글자 -->
+  <div class="goSub2">HULL BREACH · 선체 파손 — 우주선이 추락합니다</div> <!-- 설명 -->
+  <button id="backToTitle2">시작화면으로 돌아가기</button> <!-- 누르면 시작 화면으로 -->
+</div> <!-- 게임 오버 화면 끝 -->
+
+<div id="overlay2" data-mode="start"> <!-- 시작 화면(data-mode="start") / ESC 메뉴(data-mode="pause") -->
+  <div class="ovFrame2"><i></i><i></i><i></i><i></i></div> <!-- 화면 네 귀퉁이 꺾쇠(홀로그램 테두리) -->
+  <div class="ovSub2">ORBITAL DEBRIS RECOVERY PROGRAM · <b>SYSTEM READY</b></div> <!-- 제목 위 작은 안내 줄(깜빡이는 준비 표시) -->
+  <h1 id="overlayTitle2">ORBIT CLEANER</h1> <!-- 게임 제목(게임 오버 때는 GAME OVER로 바뀜) -->
+  <p id="overlayMsg2"></p> <!-- 게임 오버 안내 문구 -->
+  <p id="escHint2">ESC : 메뉴</p> <!-- 시작 화면 안내(조작법은 메뉴에서) -->
+  <p id="howBox2">마우스 : 시점 회전 &nbsp;|&nbsp; W/S : 전진/후진 &nbsp;|&nbsp; A/D : 좌/우 &nbsp;|&nbsp; 좌클릭 : 조준한 쓰레기 수거(전투 중에는 사격)<br>L : 착륙(팝업이 뜰 때) &nbsp;|&nbsp; R : 기지로 귀환(우주에서) &nbsp;|&nbsp; Shift : 부스터 &nbsp;|&nbsp; G/V/Z/X : 스킬(자동 수거·보호막·돌진·궤도 스캔) &nbsp;|&nbsp; Q/E : 건설할 기지 종류 &nbsp;|&nbsp; B : 기지 건설(기지 없는 행성) &nbsp;|&nbsp; T : 이륙 &nbsp;|&nbsp; ESC : 메뉴</p> <!-- 조작법(메뉴에서 '조작법' 버튼을 누르면 보임) -->
+  <label>마우스 감도 <input id="sensSlider2" type="range" min="5" max="60" value="20"> <span id="sensValue2">20</span></label> <!-- 감도 조절 슬라이더 -->
+  <button id="startButton2">START</button> <!-- 시작 버튼(시작 화면에서만) -->
+  <div class="ovCredit2">Planet textures © Solar System Scope (solarsystemscope.com) · CC BY 4.0</div> <!-- 행성 그림 출처 표기(CC BY 4.0 조건) -->
+  <div id="menuBtns2"><button id="resumeBtn2">RESUME</button><button id="restartBtn2">RESTART</button><button id="howBtn2">조작법</button></div> <!-- ESC 메뉴 버튼(계속하기·처음부터·조작법) -->
+</div> <!-- 시작 화면 끝 -->
+
+<script src="js/model_glb_data.js"></script> <!-- Blender 모델(.glb)을 글자 데이터로 넣은 파일 — 서버 없이 바로 열어도(file://) 모델이 보이게(없으면 models 폴더의 .glb를 직접 읽음) -->
+<!-- three.js를 인터넷(CDN)에서 불러오도록 이름을 연결하는 설정(importmap) -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script> <!-- three.js 본체 + 추가 기능(화면 후처리) 위치 -->
+
+<script type="module"> // 시작 프로그램: three.js를 불러온 뒤 js 폴더의 파일들을 순서대로 실행
+import * as THREE from 'three'; // three.js 전체를 THREE라는 이름으로 불러옴
+window.THREE = THREE; // 다른 js 파일에서도 THREE를 쓸 수 있도록 전체(window)에 등록
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'; // 화면 후처리 묶음(여러 효과를 차례로 적용)
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'; // 장면을 먼저 그리는 단계
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'; // 밝은 곳이 번져 빛나는 효과(블룸)
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'; // 마지막 색 보정(톤 매핑·색 공간) 단계
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; // 금속이 주변을 은은하게 비추게 하는 기본 반사 환경
+window.FX2 = { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoomEnvironment }; // [변수] FX2: 화면 후처리 도구 묶음(scene.js에서 사용)
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; // Blender에서 내보낸 .glb 모델 파일을 읽는 도구
+const glbLoader2 = new GLTFLoader(); // [변수] glbLoader2: .glb 파일을 읽어 3D 모델로 바꿔 주는 로더
+const loadGlb2 = (glbUrl2) => { const glbB64_2 = typeof modelGlbData2 !== 'undefined' && modelGlbData2[glbUrl2]; if (!glbB64_2) return glbLoader2.loadAsync(glbUrl2); const glbBin2 = Uint8Array.from(atob(glbB64_2), (glbCh2) => glbCh2.charCodeAt(0)); return glbLoader2.parseAsync(glbBin2.buffer, ''); }; // [변수] loadGlb2: 모델 하나 읽는 함수(글자 데이터가 있으면 그것을 바로 풀어 쓰고 — file://에서도 됨, 없으면 파일을 직접 읽음) / [변수] glbUrl2: 모델 경로, glbB64_2: 글자 데이터, glbBin2: 원래 파일 내용(바이트), glbCh2: 글자 하나
+const debrisGlbFiles2 = { rock: 'models/debris/rock.glb', solar_panel: 'models/debris/solar_panel.glb', rocket_shell: 'models/debris/rocket_shell.glb', satellite_chunk: 'models/debris/satellite_chunk.glb', truss: 'models/debris/truss.glb' }; // [변수] debrisGlbFiles2: 쓰레기 5종 이름 → Blender 모델 파일 경로
+window.debrisGlb2 = {}; // [변수] debrisGlb2: 다 읽은 쓰레기 모델 보관함(debris_models.js에서 꺼내 씀) — 못 읽은 모델은 비어 있음
+await Promise.all(Object.entries(debrisGlbFiles2).map(([glbName2, glbSrc2]) => loadGlb2(glbSrc2).then((glbGltf2) => { window.debrisGlb2[glbName2] = glbGltf2.scene; }).catch((glbErr2) => console.warn('쓰레기 모델을 읽지 못해 예전 모양을 씁니다:', glbSrc2, glbErr2)))); // [변수] glbName2: 모델 이름, glbSrc2: 파일 경로, glbGltf2: 읽은 결과, glbErr2: 실패 이유 / 5개를 동시에 읽고 모두 끝날 때까지 기다림(실패해도 게임은 계속, 그 모델만 예전 코드 모양 사용)
+const baseGlbFiles2 = ['shield', 'standard', 'heat', 'dust', 'lavaTube', 'polarIce', 'mobile', 'orbital', 'ringMine', 'aerostat', 'cryoAerostat']; // [변수] baseGlbFiles2: Blender로 만든 기지 11종 이름(파일은 models/bases_sc/이름.glb — 산업형 SF 버전)
+window.baseGlb2 = {}; // [변수] baseGlb2: 다 읽은 기지 모델 보관함(base_models.js에서 꺼내 씀) — 못 읽은 모델은 비어 있음
+await Promise.all(baseGlbFiles2.map((bGlbName2) => { const bGlbSrc2 = `models/bases_sc/${bGlbName2}.glb`; return loadGlb2(bGlbSrc2).then((bGlbGltf2) => { window.baseGlb2[bGlbName2] = bGlbGltf2.scene; }).catch((bGlbErr2) => console.warn('기지 모델을 읽지 못해 예전 모양을 씁니다:', bGlbSrc2, bGlbErr2)); })); // [변수] bGlbName2: 기지 종류 이름, bGlbSrc2: 파일 경로, bGlbGltf2: 읽은 결과, bGlbErr2: 실패 이유 / 11개를 동시에 읽고 모두 끝날 때까지 기다림(실패한 기지만 예전 코드 모양)
+const scriptFiles2 = [ // [변수] scriptFiles2: 실행할 파일 목록(순서 중요 — 앞 파일에서 만든 변수를 뒤 파일이 사용)
+  'js/test_mode.js', // 0. 빠른 테스트 모드(쓰레기 수·건설비·업그레이드 가격 축소) — 끄려면 이 파일에서 false로
+  'js/scene.js', // 1. 3D 장면·카메라·배경(성운·별·행성)
+  'js/sky_photo_data.js', // 1-1. (있을 때만) 실사 우주 사진 배경 — 없으면 건너뜀
+  'js/sky_cube_data.js', // 1-2. 실사풍 우주 배경(은하수·성운·별) 그림 6장
+  'js/input.js', // 2. 키보드·마우스·시작 화면
+  'js/ship.js', // 3. 우주선 이동·연료·용량·내구도
+  'js/console_hud.js', // 4. 하단 조종 콘솔 계기·화면 표시
+  'js/debris_models.js', // 5. 쓰레기 3D 모델(운석·부품) 만들기
+  'js/planet_tex_data.js', // 5-0. 실사풍 행성 표면 그림 데이터
+  'js/solar.js', // 5-1. 태양계(태양·행성·달) 모습과 실제 정보
+  'js/flight.js', // 5-2. 항행 모드·1인칭/3인칭 시점·우주선 모델·행성 충돌
+  'js/debris_data.js', // 6. 쓰레기 성분·무게·연식 데이터
+  'js/debris_spawn.js', // 7. 쓰레기 생성·회수·충돌
+  'js/scan.js', // 8. 조준한 쓰레기 데이터 표시(타이핑 효과)
+  'js/basecamp_data.js', // 8-0. 베이스캠프 종류와 천체별 추천 기지
+  'js/planet_scan.js', // 8-1. 조준한 행성 정보 표시(타이핑 효과)
+  'js/base_models.js', // 8-2-0. 기지 3D 모형(달 초기 기지 등 11종)
+  'js/landing.js', // 8-2. 착륙 준비 팝업·화면 전환·착륙 화면·이륙
+  'js/upgrades.js', // 8-2-1. 우주선 업그레이드(내구도·용량·연료탱크·엔진·재활용 속도·수거 거리)
+  'js/base_select.js', // 8-3. 기지 운영(재화·재활용·연료·수리·건설 모드), 달 기지에서 시작
+  'js/space_info.js', // 8-3-1. 우주 비행 중 크레딧·궤도 남은 쓰레기·이동 안내, 행성 보이기, 근접 비행 범위 제한
+  'js/skills.js', // 8-3-2. 스킬(쓰레기 탐지·자동 수거)
+  'js/combat.js', // 8-3-3. 외계인 전투(경고·사격·체력 바·외계인 공격)
+  'js/sky_new_data.js', // 8-3-3-1. 새 우주(컷씬) 실사풍 배경 그림 6장
+  'js/warp.js', // 8-3-4. 차원 이동(블랙홀 → 화이트홀 → 새 우주 컷씬 → 감사 화면)
+  'js/crack_tex_data.js', // 8-3-5. 실사풍 금 간 유리 그림 4장(effects.js가 씀)
+  'js/effects.js', // 8-4. 충돌 흔들림·유리창 금·게임 오버 연출
+  'js/collect.js', // 9. 좌클릭 수거·경고 문구·게임 오버
+  'js/lock.js', // 10. 육각형 타겟 표시
+  'js/main.js' // 11. 매 프레임 실행되는 게임 루프
+]; // 파일 목록 끝
+const optionalFiles2 = ['js/sky_photo_data.js', 'js/sky_cube_data.js', 'js/sky_new_data.js']; // [변수] optionalFiles2: 없어도 되는 파일(실사 배경 사진 데이터)
+for (const file2 of scriptFiles2) { // [변수] file2: 불러올 파일 경로 / 하나씩 차례대로
+  await new Promise((done2, fail2) => { // [변수] done2: 다 불러왔을 때 호출, fail2: 실패했을 때 호출 / 파일 하나가 끝날 때까지 기다림
+    const tag2 = document.createElement('script'); // [변수] tag2: 파일을 불러올 <script> 태그
+    tag2.src = file2; // 불러올 파일 지정
+    tag2.onload = done2; // 다 불러오면 다음 파일로
+    tag2.onerror = () => (optionalFiles2.includes(file2) ? done2() : fail2(new Error(file2 + ' 파일을 불러오지 못했습니다'))); // 실패하면 어떤 파일인지 알려줌(없어도 되는 파일은 그냥 넘어감)
+    document.body.appendChild(tag2); // 페이지에 붙여서 실행 시작
+  }); // 기다리기 끝
+} // 파일 불러오기 끝
+</script> <!-- 시작 프로그램 끝 -->
+</body> <!-- 화면 내용 끝 -->
+</html> <!-- 문서 끝 -->

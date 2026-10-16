@@ -1,0 +1,16 @@
+/* effects.css — 유리창 금, 게임 오버 화면(빨간 GAME OVER + 붉은 경보 테두리) */
+#cracks2 { position: fixed; left: 0; right: 0; top: 0; bottom: max(27vh, 200px); width: 100%; height: calc(100% - max(27vh, 200px)); pointer-events: none; } /* 금 그림: 조종석 유리창 부분만 덮음(아래 콘솔 제외), 마우스는 통과 */
+.crack2 { opacity: 0; transition: opacity 0.25s; } /* 금 하나: 평소엔 안 보임, 생길 때 빠르게 나타남 */
+.crack2.on2 { opacity: 1; } /* 내구도가 줄어 켜진 금 */
+.crackImg2 { filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.35)); } /* 실사풍 금 간 유리 그림: 밝은 배경(행성 등) 위에서도 금 테두리가 보이도록 아주 옅은 그림자 */
+#gameOver2 { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at center, rgba(60, 0, 0, 0.15) 30%, rgba(150, 0, 0, 0.7) 100%); animation: alarm2 0.9s ease-in-out infinite; } /* 게임 오버 화면: 가장자리가 붉게 깜빡이는 경보 */
+@keyframes alarm2 { 0%, 100% { background-color: rgba(120, 0, 0, 0.05); } 50% { background-color: rgba(200, 0, 0, 0.28); } } /* 붉은 경보 깜빡임 */
+#gameOver2 h1 { margin: 0; font-size: clamp(56px, 11vw, 140px); letter-spacing: 0.15em; color: #ff2a2a; text-shadow: 0 0 18px #ff0000, 0 0 42px rgba(255, 0, 0, 0.7), 4px 0 0 rgba(255, 216, 74, 0.5); animation: glitch2 0.35s steps(2) infinite; } /* 커다란 빨간 GAME OVER, 지지직거리는 효과 */
+@keyframes glitch2 { 0% { transform: translate(0, 0); opacity: 1; } 25% { transform: translate(-4px, 2px); opacity: 0.85; } 50% { transform: translate(3px, -2px); opacity: 1; } 75% { transform: translate(-2px, -1px); opacity: 0.7; } 100% { transform: translate(0, 0); opacity: 1; } } /* 글자가 떨리고 깜빡임 */
+#gameOver2 .goSub2 { color: #ffd84a; font-size: 20px; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255, 120, 0, 0.8); } /* 아래 설명(노랑) */
+#backToTitle2 { padding: 12px 40px; font: inherit; font-size: 18px; color: #ff4d4d; background: rgba(40, 0, 0, 0.6); border: 1px solid #ff4d4d; cursor: pointer; } /* 시작화면으로 돌아가기 버튼(빨강) */
+#backToTitle2:hover { background: rgba(255, 60, 60, 0.25); } /* 버튼에 마우스를 올리면 밝게 */
+body.landed2 #console2 { display: none; } /* 착륙 화면·전환 화면: 하단 조작부 숨김(전체화면) */
+body.landed2 #cracks2 { bottom: 0; height: 100%; } /* 착륙 화면: 금도 화면 전체 기준으로 */
+body.landed2 #transit2 { bottom: 0; } /* 착륙·이륙 전환 화면도 조작부 자리까지 화면 전체를 덮음 */
+body.dead2 #reticle2, body.dead2 #scan2, body.dead2 #planetScan2, body.dead2 #lock2, body.dead2 #landPrompt2, body.dead2 #alert2, body.dead2 #surfaceTag2, body.dead2 #transit2, body.dead2 #sitePanel2, body.dead2 #basePage2 { display: none !important; } /* 게임 오버: 조준점·데이터 창·팝업·경고 숨김(하단 조작부는 남김) */

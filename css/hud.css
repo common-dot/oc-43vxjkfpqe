@@ -1,0 +1,109 @@
+/* hud.css — 화면 위에 뜨는 정보(쓰레기 데이터·육각형 타겟·경고 문구) 스타일 */
+#scan2 { --scanColor: #3ff2ff; position: fixed; left: 75%; top: 40%; transform: translate(-50%, -50%); min-width: 230px; color: var(--scanColor); font-size: 13px; text-shadow: 0 0 4px #000, 0 0 2px #000; display: none; pointer-events: none; } /* 분석 정보: 조준선과 같은 밝은 시안색 글자만, 가로 75% 지점에서 살짝 위(세로 40%), 배경에 묻히지 않게 검은 글자 그림자 */
+#scan2 .scanTitle2 { margin-bottom: 4px; letter-spacing: 2px; color: var(--scanColor); opacity: 0.75; } /* 분석 정보 제목(같은 색, 살짝 흐리게 해서 내용과 구분) */
+#scan2 .scanSub2 { margin-top: 10px; margin-bottom: 4px; letter-spacing: 2px; color: var(--scanColor); opacity: 0.75; } /* 두 번째 구역 제목(같은 색, 살짝 흐리게) */
+#scan2 .scanRow2 { display: flex; justify-content: space-between; gap: 16px; line-height: 1.6; } /* 성분 한 줄: 이름은 왼쪽, 퍼센트는 오른쪽 */
+#lock2 { --lockColor: #3ff2ff; --lockGlow: rgba(63, 242, 255, 0.7); position: fixed; left: 0; top: 0; display: none; pointer-events: none; filter: drop-shadow(0 0 4px var(--lockGlow)); } /* 육각형 타겟 표시(보고 있는 쓰레기를 넓게 감쌈) — 색은 쓰레기 등급에 따라 바뀜 */
+#lock2[data-tier="metal"] { --lockColor: #b06bff; --lockGlow: rgba(176, 107, 255, 0.75); } /* 금속 등급: 보라색 */
+#lock2[data-tier="rare"] { --lockColor: #e0a526; --lockGlow: rgba(224, 165, 38, 0.8); } /* 희귀 등급: 금색(경고 문구의 레몬빛 노랑 #ffd84a보다 진하고 주황빛이 도는 금속 금색) */
+#lock2 svg { width: 100%; height: 100%; overflow: visible; } /* 육각형 그림이 상자 크기에 맞춰 늘어남 */
+#lock2 .lockLine2 { fill: none; stroke: var(--lockColor); stroke-width: 2; vector-effect: non-scaling-stroke; } /* 선 굵기는 상자 크기와 상관없이 2px 유지 */
+#lock2 .lockOuter2 { transform-origin: 50px 50px; animation: lockSpin2 9s linear infinite; } /* 바깥 육각 모서리: 천천히 시계 방향 회전 */
+#lock2 .lockInner2 { transform-origin: 50px 50px; animation: lockSpin2 6s linear infinite reverse; stroke-dasharray: 3 5; opacity: 0.6; } /* 안쪽 점선 육각형: 반대 방향 회전 */
+#lock2 .lockMark2 { fill: var(--lockColor); } /* 좌우 삼각 표시 */
+@keyframes lockSpin2 { to { transform: rotate(360deg); } } /* 회전 애니메이션 */
+#alert2 { position: fixed; left: 50%; bottom: calc(max(27vh, 200px) + 14px); transform: translateX(-50%); font-size: 20px; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 0 4px #000, 0 0 2px #000; display: none; pointer-events: none; } /* 하단 경고 메시지: 테두리·배경 없이 글자만, 20px — 글꼴은 쓰레기 데이터와 같은 고정폭 글꼴(Consolas), 굵기는 보통 */
+#alert2 .alertTitle2 { color: #ff4d4d; text-shadow: 0 0 4px #000, 0 0 8px rgba(255, 77, 77, 0.55); } /* 경고 이름(OUT OF RANGE · 거리 초과 등): 밝은 빨강 */
+#alert2 .alertDetail2 { color: #ffd84a; text-shadow: 0 0 4px #000, 0 0 6px rgba(255, 216, 74, 0.4); } /* 설명 문구: 노란색 */
+#planetScan2 { position: fixed; right: calc(75% - 150px); top: 40%; transform: translateY(-50%); min-width: 300px; width: max-content; color: #5dff8a; font-size: 13px; text-shadow: 0 0 4px #000, 0 0 2px #000; display: none; pointer-events: none; } /* 행성 정보: 기본 너비일 때 가로 25% 지점 가운데, 밝은 초록 글자 — 오른쪽 끝을 고정해서 내용이 길면 왼쪽으로만 넓어짐 */
+#planetScan2 .planetName2 { margin-bottom: 8px; font-size: 15px; letter-spacing: 2px; } /* 행성 이름(조금 크게)  */
+#planetScan2 .scanTitle2 { margin-bottom: 4px; letter-spacing: 2px; opacity: 0.75; } /* 대기 제목(살짝 흐리게)  */
+#planetScan2 .scanSub2 { margin-top: 10px; margin-bottom: 4px; letter-spacing: 2px; opacity: 0.75; } /* 기본 정보 제목  */
+#planetScan2 .scanRow2 { display: flex; justify-content: space-between; gap: 16px; line-height: 1.6; } /* 한 줄: 이름은 왼쪽, 값은 오른쪽  */
+#planetScan2 .scanRow2 span:last-child { text-align: right; } /* 긴 값(특징)이 줄바꿈돼도 오른쪽 정렬  */
+#planetScan2 .scanRow2 span:first-child { flex-shrink: 0; white-space: nowrap; } /* 항목 이름(특징 등)은 줄바꿈 없이 한 줄로  */
+
+#planetScan2 .scanRow2 span { white-space: nowrap; } /* 행성 정보는 어떤 칸도 줄바꿈하지 않음(창이 넓어짐) */
+
+#scan2[data-tier="metal"] { --scanColor: #b06bff; } /* 금속 등급 쓰레기: 데이터 글자도 육각형과 같은 보라색 */
+#scan2[data-tier="rare"] { --scanColor: #e0a526; } /* 희귀 등급 쓰레기: 데이터 글자도 육각형과 같은 금색 */
+#scan2 .creditRow2 { margin-top: 6px; color: #a6ff3d; text-shadow: 0 0 4px #000, 0 0 8px rgba(166, 255, 61, 0.55); } /* 예상 크레딧: 하늘색·보라·금색과 모두 구분되는 연두색 */
+#creditHud2 { position: fixed; left: 6.5%; top: 18px; color: #a6ff3d; font-size: 18px; letter-spacing: 1px; line-height: 1.6; text-shadow: 0 0 4px #000, 0 0 2px #000; pointer-events: none; display: none; } /* 쓰레기 수거 중 왼쪽 위: 보유 크레딧·궤도 남은 쓰레기 */
+#creditHud2 b { font-size: 28px; font-weight: normal; } /* 크레딧 숫자 크게 */
+#creditHud2 .zoneLine2 { color: #c9faff; font-size: 16px; } /* 궤도 남은 쓰레기 줄 */
+#zoneMsg2 { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); color: #a6ff3d; font-size: 30px; letter-spacing: 2px; text-shadow: 0 0 6px #000, 0 0 16px rgba(166, 255, 61, 0.6); white-space: nowrap; pointer-events: none; display: none; } /* 궤도 정리 완료 문구: 화면 위 가운데 크게(6초) */
+#radar2 { position: fixed; inset: 0; pointer-events: none; } /* 쓰레기 탐지 표시 캔버스(화면 전체, 마우스 통과) */
+#pulse2 { position: fixed; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 2px solid #a6ff3d; border-radius: 50%; opacity: 0; pointer-events: none; } /* 자동 수거 퍼지는 원(평소엔 안 보임) */
+#pulse2.on2 { animation: pulse3 0.9s ease-out; } /* 자동 수거를 쓰면 한 번 재생 */
+@keyframes pulse3 { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(18); opacity: 0; } } /* 커지면서 사라짐 */
+#skillBar2 { position: fixed; right: 6.5%; top: 22px; display: flex; gap: 8px; font-size: 13px; pointer-events: none; } /* 오른쪽 위 스킬 상태 줄 */
+#skillBar2 span { padding: 3px 8px; border: 1px solid; background: rgba(0, 8, 14, 0.55); text-shadow: 0 0 3px #000; } /* 스킬 하나 */
+#skillBar2 .rdy2 { color: #a6ff3d; border-color: rgba(166, 255, 61, 0.6); } /* 준비됨: 연두 */
+#skillBar2 .act2 { color: #3ff2ff; border-color: #3ff2ff; box-shadow: 0 0 8px rgba(63, 242, 255, 0.5); } /* 켜져 있음: 하늘색 */
+#skillBar2 .cd2 { color: #7d8790; border-color: #444b52; } /* 재충전 중: 회색 */
+#shieldFx2 { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; box-shadow: inset 0 0 80px 20px rgba(63, 242, 255, 0.45); } /* 보호막: 화면 가장자리 하늘색 빛 */
+#shieldFx2.on2 { opacity: 1; } /* 켜짐 */
+#scanDist2.inRange2 { animation: blink3 0.8s steps(2) infinite; } /* 수거 가능한 거리: 원래 글자 색으로 깜빡임 */
+@keyframes blink3 { 50% { opacity: 0.25; } } /* 깜빡임 */
+#scanDist2.outRange2 { color: #ff4d4d; } /* 수거할 수 없는 거리: 빨간색 */
+#endScreen2 { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #000; color: #e6fff0; font-size: 34px; letter-spacing: 6px; z-index: 100; } /* 마지막 감사 화면: 검은 배경 */
+#endScreen2 div { animation: fadeIn3 2.5s ease-out; } /* 글자가 천천히 나타남 */
+@keyframes fadeIn3 { from { opacity: 0; } to { opacity: 1; } } /* 나타나기 */
+body.ended2 > *:not(#endScreen2):not(script) { display: none !important; } /* 끝나면 다른 화면 모두 숨김 */
+
+/* ===== 외계인 전투 ===== */
+#combatWarn2 { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); display: none; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; z-index: 30; animation: cwBlink2 0.5s steps(2, start) infinite; } /* 화면 가운데 경고 상자(깜빡임) */
+#combatWarnMain2 { color: #ff3b3b; font: bold 40px Consolas, monospace; letter-spacing: 8px; text-shadow: 0 0 8px rgba(255, 40, 40, 0.9), 0 0 22px rgba(255, 0, 0, 0.6), 0 0 3px #000; white-space: nowrap; } /* 큰 줄: 빨강, 넓은 자간, 붉은 빛 */
+#combatWarnSub2 { color: #ff6b6b; font: 16px Consolas, monospace; letter-spacing: 4px; text-shadow: 0 0 6px rgba(255, 40, 40, 0.8), 0 0 2px #000; } /* 작은 줄 */
+#combatWarn2 .cwLine2 { width: 560px; max-width: 80vw; height: 2px; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; position: relative; } /* 위아래 빨간 선 */
+#combatWarn2 .cwLine2::before, #combatWarn2 .cwLine2::after { content: ''; position: absolute; top: -6px; width: 14px; height: 14px; border-top: 2px solid #ff3b3b; } /* 선 양 끝 꺾인 장식 */
+#combatWarn2 .cwLine2::before { left: -14px; transform: skewX(-45deg); } /* 왼쪽 끝 비스듬히 */
+#combatWarn2 .cwLine2::after { right: -14px; transform: skewX(45deg); } /* 오른쪽 끝 비스듬히 */
+@keyframes cwBlink2 { 0% { opacity: 1; } 100% { opacity: 0.35; } } /* 긴박하게 깜빡임 */
+#alienHp2 { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); width: 460px; max-width: 80vw; display: none; color: #ff3b3b; font: 13px Consolas, monospace; letter-spacing: 3px; text-align: center; text-shadow: 0 0 6px rgba(255, 40, 40, 0.8), 0 0 2px #000; pointer-events: none; z-index: 25; } /* 위쪽 가운데 가로 체력 바 */
+#alienHp2 .ahBar2 { height: 10px; margin: 5px 0 3px; border: 1px solid #ff3b3b; background: rgba(40, 0, 0, 0.55); box-shadow: 0 0 8px rgba(255, 40, 40, 0.5); } /* 체력 바 틀 */
+#alienHpFill2 { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #b3121b, #ff3b3b); transition: width 0.1s; } /* 체력 채움 */
+body.combat2 #reticle2 circle, body.combat2 #reticle2 path { stroke: #ff3b3b; } /* 전투 모드: 조준선 빨강 */
+body.combat2 #reticle2 circle[r="2"] { fill: #ff3b3b; } /* 가운데 점도 빨강 */
+body.combatHide2 #scan2, body.combatHide2 #lock2, body.combatHide2 #planetScan2, body.combatHide2 #landPrompt2 { display: none !important; } /* 등장 경고 ~ 격퇴 문구 끝까지: 쓰레기·행성 데이터, 육각형, 착륙 팝업 숨김 */
+body.combatHide2 #zoneMsg2 { display: none !important; } /* 같은 동안 궤도 완료 문구도 숨김 */
+body.combatHide2 #creditHud2 { display: none !important; } /* 같은 동안 왼쪽 위 크레딧·남은 쓰레기 정보도 숨김(격퇴 문구가 끝나 수거 모드로 돌아가면 다시 보임) */
+body:not(.combat2) #alienHp2 { display: none !important; } /* 전투가 아니면(착륙·게임 오버 등) 체력 바 숨김 */
+body.dead2 #combatWarn2 { display: none !important; } /* 게임 오버: 경고 문구 숨김 */
+body.combatWait2 #reticle2 { display: none !important; } /* 전투 시작 전 3초·수거 모드 복귀 전 3초: 조준선 숨김 */
+
+/* ===== 차원 이동 컷씬 ===== */
+#warpFx2 { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 90; } /* 화면 전체 검정·흰색 전환 막 */
+#warpBars2 { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 80; } /* 위아래 검은 띠 상자 */
+#warpBars2::before, #warpBars2::after { content: ''; position: absolute; left: 0; right: 0; height: 9vh; background: #000; } /* 검은 띠 */
+#warpBars2::before { top: 0; } /* 위 띠 */
+#warpBars2::after { bottom: 0; } /* 아래 띠 */
+#warpCap2 { position: fixed; left: 50%; bottom: 13vh; transform: translateX(-50%); text-align: center; color: #f4ecff; opacity: 0; transition: opacity 0.9s; pointer-events: none; z-index: 85; white-space: nowrap; text-shadow: 0 0 8px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 150, 220, 0.35); } /* 컷씬 자막(아래 가운데, 서서히 나타남) */
+#warpCap2.on2 { opacity: 1; } /* 자막 보이기 */
+#warpCapMain2 { font: 26px Consolas, monospace; letter-spacing: 6px; } /* 자막 큰 줄 */
+#warpCapSub2 { margin-top: 8px; font: 14px Consolas, monospace; letter-spacing: 3px; opacity: 0.85; } /* 자막 작은 줄 */
+#warpCap2.capCenter2 { top: 50%; bottom: auto; transform: translate(-50%, -50%); } /* 마지막 자막: 화면 정가운데 */
+#warpCap2.capCenter2 #warpCapMain2 { font-size: 52px; letter-spacing: 12px; } /* 마지막 자막 큰 줄(제목) 크게 */
+#warpCap2.capCenter2 #warpCapSub2 { margin-top: 14px; font-size: 22px; letter-spacing: 5px; } /* 마지막 자막 작은 줄 크게 */
+body.warp2 #warpBars2 { display: block; } /* 컷씬 중 검은 띠 보이기 */
+body.warp2 > *:not(#gameView2):not(#warpFx2):not(#warpShard2):not(#warpBars2):not(#warpCap2):not(#endScreen2):not(script) { display: none !important; } /* 컷씬 중 조작부·조종석 틀·데이터 등 모두 숨김 */
+#warpShard2 { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; display: none; z-index: 91; } /* 암흑 속 푸른 입자(검은 막 위) */
+#planetScan2.bhData2 { color: #ffb35c; text-shadow: 0 0 4px #000, 0 0 8px rgba(255, 140, 40, 0.45); } /* 블랙홀 정보: 블랙홀 둘레 빛과 비슷한 주황 글자 */
+
+/* ===== 데이터 창(쓰레기·행성)·크레딧 표시: 홀로그램 HUD 테마(업그레이드 창·착륙 화면과 같은 모서리 깎은 빛 판 + 왼쪽 빛 막대 + 스캔 빛) — 글자 색은 등급·종류별 색 그대로 ===== */
+#scan2 { --holoC2: var(--scanColor); } /* 쓰레기 데이터 판 색 = 등급 색(평범 하늘색·금속 보라·희귀 금색) */
+#planetScan2 { --holoC2: #5dff8a; } /* 행성 데이터 판 색 = 초록 */
+#planetScan2.bhData2 { --holoC2: #ffb35c; } /* 블랙홀 데이터 판 색 = 주황 */
+#creditHud2 { --holoC2: #3ff2ff; } /* 크레딧 판 색 = 하늘색 */
+#scan2, #planetScan2, #creditHud2 { padding: 12px 18px 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--holoC2) 14%, rgba(3, 12, 20, 0.82)), rgba(3, 12, 20, 0.5)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--holoC2) 55%, transparent), inset 3px 0 0 var(--holoC2); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); text-shadow: 0 0 6px color-mix(in srgb, var(--holoC2) 45%, transparent), 0 0 2px #000; overflow: hidden; } /* 공통 판: 모서리 깎은 반투명 남색 + 색 테두리 + 왼쪽 빛 막대 */
+#scan2::after, #planetScan2::after, #creditHud2::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--holoC2) 10%, transparent) 46%, color-mix(in srgb, var(--holoC2) 22%, transparent) 50%, transparent 54%); background-size: 100% 260%; animation: holoScan2 4.5s linear infinite; } /* 판 위를 훑고 지나가는 스캔 빛 */
+@keyframes holoScan2 { from { background-position: 0 -160%; } to { background-position: 0 260%; } } /* 스캔 빛 이동 */
+#scan2 .scanTitle2, #scan2 .scanSub2, #planetScan2 .scanTitle2, #planetScan2 .scanSub2 { padding-bottom: 3px; border-bottom: 1px dashed color-mix(in srgb, var(--holoC2) 40%, transparent); letter-spacing: 3px; font-size: 11px; opacity: 0.9; } /* 구역 제목: 작게 + 아래 점선 */
+#scan2 .scanTitle2::before, #scan2 .scanSub2::before, #planetScan2 .scanTitle2::before, #planetScan2 .scanSub2::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border: 1px solid var(--holoC2); transform: rotate(45deg); box-shadow: 0 0 5px var(--holoC2); vertical-align: 1px; } /* 구역 제목 앞 마름모(업그레이드 창 제목과 같은 표시) */
+#planetScan2 .planetName2 { color: #e8fdff; font-size: 17px; font-weight: 300; letter-spacing: 3px; text-shadow: 0 0 10px var(--holoC2); } /* 행성 이름: 가늘고 큰 흰 글씨 + 빛 */
+#scan2 .scanRow2, #planetScan2 .scanRow2 { border-bottom: 1px solid color-mix(in srgb, var(--holoC2) 8%, transparent); } /* 줄 사이 아주 옅은 구분선 */
+#scan2 .creditRow2 { margin-top: 8px; padding: 4px 8px; background: rgba(166, 255, 61, 0.08); box-shadow: inset 2px 0 0 #a6ff3d; } /* 예상 크레딧 줄: 연두 빛 막대로 강조(색은 그대로) */
+#creditHud2 { padding: 10px 20px 12px 18px; font-size: 13px; letter-spacing: 3px; color: #8ff7ff; } /* 크레딧 판: 위 작은 글자(CREDITS) */
+#creditHud2 b { display: inline-block; margin: 0 4px; color: #a6ff3d; font-size: 30px; letter-spacing: 1px; text-shadow: 0 0 12px rgba(166, 255, 61, 0.7), 0 0 2px #000; } /* 크레딧 숫자: 연두(예상 크레딧과 같은 색) 크게 + 빛 */
+#creditHud2 .zoneLine2 { margin-top: 4px; padding-top: 5px; border-top: 1px dashed rgba(63, 242, 255, 0.35); color: #e8fdff; font-size: 14px; letter-spacing: 1px; } /* 궤도 남은 쓰레기 줄: 위 점선으로 구분 */
+#creditHud2 .zoneLine2::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #3ff2ff; box-shadow: 0 0 6px #3ff2ff; animation: blink2 1.4s steps(2) infinite; vertical-align: 2px; } /* 남은 쓰레기 줄 앞 깜빡이는 표시등 */

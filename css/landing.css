@@ -1,0 +1,47 @@
+/* landing.css — 착륙 준비 팝업, 착륙·이륙 화면 전환(빛줄기 + 가로 게이지), 착륙 화면 안내 */
+#landPrompt2 { position: fixed; left: 50%; top: 60%; transform: translateX(-50%); padding: 10px 22px; border: 1px solid rgba(93, 255, 138, 0.7); background: rgba(4, 26, 12, 0.6); box-shadow: 0 0 12px rgba(93, 255, 138, 0.35); color: #5dff8a; text-align: center; font-size: 14px; letter-spacing: 1px; display: none; pointer-events: none; } /* 착륙 준비 팝업: 행성 정보와 같은 초록, 조준선 아래 */
+#landPrompt2 .lpKey2 { margin-top: 4px; font-size: 13px; color: #c9ffd9; animation: blink2 1.2s steps(2) infinite; } /* [L] 안내: 깜빡임(console.css의 blink2 사용) */
+#transit2 { position: fixed; left: 0; right: 0; top: 0; bottom: max(27vh, 200px); overflow: hidden; display: none; background: radial-gradient(ellipse at center, #0b2633 0%, #041019 45%, #01050a 80%); pointer-events: none; } /* 화면 전환: 조종석 유리창 부분만 덮음(아래 콘솔은 그대로 보임), 가운데가 살짝 밝은 남색 */
+.trStreaks2 { position: absolute; left: 50%; top: 50%; } /* 빛줄기들의 중심(화면 가운데) */
+.trStreaks2 i { position: absolute; left: 0; top: 0; width: 140px; height: 2px; background: linear-gradient(90deg, rgba(150, 230, 255, 0), rgba(190, 245, 255, 0.9)); transform-origin: 0 50%; animation: warp2 1s linear infinite; } /* 빛줄기 하나(가운데에서 바깥으로 뻗어 나감) */
+@keyframes warp2 { from { transform: rotate(var(--a)) translateX(10px) scaleX(0.1); opacity: 0; } 30% { opacity: 1; } to { transform: rotate(var(--a)) translateX(55vw) scaleX(1.4); opacity: 0.2; } } /* 워프 애니메이션 */
+.trBox2 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 44vw); text-align: center; color: #3ff2ff; text-shadow: 0 0 8px rgba(63, 242, 255, 0.55); font-family: Consolas, monospace; } /* 가운데 정보 묶음(홀로그램 하늘색) */
+.trScanLbl2 { font-size: 11px; letter-spacing: 5px; color: #3ff2ff; opacity: 0.85; margin-bottom: 4px; } /* 작은 스캔 표시 */
+.trScanLbl2 b { font-weight: normal; animation: blink2 0.8s steps(2) infinite; } /* 스캔 표시 빗금 깜빡임 */
+#transitTitle2 { font-size: 22px; font-weight: 300; letter-spacing: 4px; color: #e8fdff; text-shadow: 0 0 14px rgba(63, 242, 255, 0.8); margin-bottom: 8px; } /* 전환 제목(가늘고 큰 흰 글씨 + 하늘색 빛) */
+.trCenter2 { position: relative; width: min(300px, 34vh); aspect-ratio: 1; margin: 0 auto 6px; } /* 가운데 원형 게이지 + 행성 홀로그램 자리 */
+#trHolo2 { position: absolute; inset: 14%; width: 72%; height: 72%; } /* 행성 홀로그램 캔버스(고리 안쪽) */
+#trRingSvg2 { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 6px rgba(63, 242, 255, 0.6)); } /* 원형 게이지(빛) */
+.trRingBg2 { fill: none; stroke: rgba(63, 242, 255, 0.15); stroke-width: 5; } /* 게이지 바탕 고리 */
+.trRingArc2 { fill: none; stroke: #3ff2ff; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 552.92; } /* 진행 고리(landing.js가 길이를 바꿈) */
+.trRingIn2 { fill: none; stroke: rgba(63, 242, 255, 0.35); stroke-width: 1; stroke-dasharray: 2 5; } /* 안쪽 점선 고리 */
+#trTicks2 line { stroke: rgba(143, 247, 255, 0.55); stroke-width: 1; } /* 바깥 눈금 */
+#trTicks2 line.tickMajor2 { stroke: #8ff7ff; stroke-width: 2; } /* 큰 눈금 */
+#trPct2 { position: absolute; left: 0; right: 0; bottom: 4%; font-size: 26px; color: #e8fdff; text-shadow: 0 0 12px rgba(63, 242, 255, 0.9); } /* 진행률 숫자(고리 아래쪽 안) */
+#trPct2 small { font-size: 13px; color: #3ff2ff; margin-left: 2px; } /* % 기호 */
+#transitPhase2 { font-size: 15px; letter-spacing: 2px; color: #bff9ff; margin: 4px 0 10px; } /* 지금 단계 */
+.trBar2 { height: 10px; padding: 2px; border: none; background: rgba(63, 242, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(63, 242, 255, 0.6); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); } /* 가로 게이지 바깥 틀(모서리 깎음) */
+.trBar2 i { display: block; height: 100%; width: 0%; background: repeating-linear-gradient(90deg, #3ff2ff 0 8px, rgba(63, 242, 255, 0.25) 8px 11px); box-shadow: 0 0 10px #3ff2ff; } /* 가로 게이지 채움(칸칸이 나뉜 막대) */
+#transitInfo2 { margin-top: 8px; font-size: 12px; letter-spacing: 1px; color: #8ff7ff; } /* 거리·남은 시간 */
+.trGrid2 { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 46%; background: repeating-linear-gradient(0deg, rgba(63, 242, 255, 0.22) 0 1px, transparent 1px 34px), repeating-linear-gradient(90deg, rgba(63, 242, 255, 0.22) 0 1px, transparent 1px 34px); transform: perspective(420px) rotateX(62deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%); mask-image: linear-gradient(to top, #000 10%, transparent 90%); animation: grid2 1.2s linear infinite; } /* 아래쪽 원근 격자 바닥(앞으로 흘러옴) */
+@keyframes grid2 { from { background-position: 0 0, 0 0; } to { background-position: 0 34px, 0 0; } } /* 격자가 앞으로 흐름 */
+.trCorners2 i { position: absolute; width: 34px; height: 34px; border: 2px solid #3ff2ff; filter: drop-shadow(0 0 5px rgba(63, 242, 255, 0.8)); } /* 화면 귀퉁이 꺾쇠 */
+.trCorners2 i:nth-child(1) { left: 7%; top: 18px; border-right: none; border-bottom: none; } /* 왼쪽 위(조종석 기둥 안쪽) */
+.trCorners2 i:nth-child(2) { right: 7%; top: 18px; border-left: none; border-bottom: none; } /* 오른쪽 위 */
+.trCorners2 i:nth-child(3) { left: 7%; bottom: 18px; border-right: none; border-top: none; } /* 왼쪽 아래 */
+.trCorners2 i:nth-child(4) { right: 7%; bottom: 18px; border-left: none; border-top: none; } /* 오른쪽 아래 */
+.trPanel2 { position: absolute; top: 50%; transform: translateY(-50%); width: min(250px, 19vw); padding: 12px 14px; color: #8ff7ff; font-family: Consolas, monospace; font-size: 12px; background: linear-gradient(180deg, rgba(63, 242, 255, 0.10), rgba(4, 16, 26, 0.55)); box-shadow: inset 0 0 0 1px rgba(63, 242, 255, 0.45), 0 0 18px rgba(0, 0, 0, 0.4); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); } /* 양옆 패널: 모서리 깎은 반투명 빛 판 */
+.trLeft2 { left: 9%; } /* 왼쪽 패널 위치(조종석 기둥 안쪽) */
+.trRight2 { right: 9%; } /* 오른쪽 패널 위치 */
+.trPanelHead2 { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(63, 242, 255, 0.4); color: #e8fdff; letter-spacing: 4px; font-size: 12px; text-shadow: 0 0 8px rgba(63, 242, 255, 0.7); } /* 패널 제목 */
+#trSteps2 div { display: flex; align-items: center; gap: 8px; padding: 4px 0; opacity: 0.4; } /* 단계 한 줄(아직 안 한 단계는 흐리게) */
+#trSteps2 div i { flex-shrink: 0; width: 10px; height: 10px; border: 1px solid #3ff2ff; transform: rotate(45deg); } /* 단계 표시 마름모 */
+#trSteps2 div.stDone2 { opacity: 0.85; } /* 끝난 단계 */
+#trSteps2 div.stDone2 i { background: #3ff2ff; box-shadow: 0 0 6px #3ff2ff; } /* 끝난 단계: 채운 마름모 */
+#trSteps2 div.stNow2 { opacity: 1; color: #e8fdff; text-shadow: 0 0 8px rgba(63, 242, 255, 0.9); } /* 지금 단계: 밝게 */
+#trSteps2 div.stNow2 i { animation: blink2 0.6s steps(2) infinite; background: rgba(63, 242, 255, 0.6); } /* 지금 단계: 마름모 깜빡임 */
+.trTele2 { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed rgba(63, 242, 255, 0.15); } /* 측정값 한 줄: 이름 왼쪽, 값 오른쪽 */
+.trTele2 b { font-weight: normal; color: #e8fdff; } /* 측정값 */
+.trTele2 b.teleHot2 { color: #ffb347; text-shadow: 0 0 8px rgba(255, 179, 71, 0.8); } /* 선체 온도가 높을 때: 주황 */
+#trWave2 { display: block; width: 100%; height: 56px; margin-top: 10px; } /* 신호 파형 */
+#surfaceTag2 { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); color: #5dff8a; font-size: 14px; letter-spacing: 1px; text-shadow: 0 0 4px #000, 0 0 2px #000; white-space: nowrap; display: none; pointer-events: none; } /* 착륙 화면 위쪽 안내 */
